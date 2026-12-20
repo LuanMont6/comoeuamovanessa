@@ -91,7 +91,7 @@
       width: 100%;
       background: var(--card-bg);
       border-radius: 28px;
-      padding: 32px 24px 28px;
+      padding: 30px 22px 26px;
       box-shadow: var(--shadow);
       border: 2px solid rgba(247, 198, 217, 0.75);
       text-align: center;
@@ -148,7 +148,21 @@
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
+    }
+
+    .heart-wrapper {
+      transition: max-height 0.55s ease, opacity 0.45s ease, margin 0.45s ease;
+      max-height: 220px;
+      overflow: visible;
+    }
+
+    .heart-wrapper.collapsed {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin: 0;
+      pointer-events: none;
     }
 
     .heart-button {
@@ -172,11 +186,11 @@
     .heart-stage {
       position: relative;
       width: 170px;
-      height: 150px;
+      height: 146px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
     }
 
     .heart-pulse-wrap {
@@ -191,21 +205,11 @@
     }
 
     @keyframes heartbeat {
-      0%, 100% {
-        transform: scale(1);
-      }
-      18% {
-        transform: scale(1.1);
-      }
-      32% {
-        transform: scale(1.01);
-      }
-      48% {
-        transform: scale(1.13);
-      }
-      70% {
-        transform: scale(1);
-      }
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.1); }
+      32% { transform: scale(1.01); }
+      48% { transform: scale(1.13); }
+      70% { transform: scale(1); }
     }
 
     .heart-half {
@@ -214,60 +218,347 @@
       width: 100%;
       height: 100%;
       filter: drop-shadow(0 10px 18px rgba(232, 74, 127, 0.34));
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
 
     .heart-stage.opened .heart-left {
-      transform: translateX(-44px) rotate(-16deg);
-      opacity: 0.88;
+      transform: translateX(-62px) rotate(-22deg);
+      opacity: 0;
     }
 
     .heart-stage.opened .heart-right {
-      transform: translateX(44px) rotate(16deg);
-      opacity: 0.88;
+      transform: translateX(62px) rotate(22deg);
+      opacity: 0;
     }
 
     .sparkle-heart {
       position: absolute;
-      font-size: 4.1rem;
+      font-size: 3.4rem;
       line-height: 1;
       opacity: 0;
-      transform: scale(0.25) rotate(-10deg);
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.16s, opacity 0.45s ease 0.16s;
+      transform: scale(0.2);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, opacity 0.35s ease 0.1s;
       pointer-events: none;
       user-select: none;
-      filter: drop-shadow(0 6px 14px rgba(232, 74, 127, 0.35));
     }
 
     .heart-stage.opened .sparkle-heart {
       opacity: 1;
-      transform: scale(1) rotate(0deg);
-      animation: gentlePop 2.2s ease-in-out 0.85s infinite;
-    }
-
-    @keyframes gentlePop {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.1);
-      }
+      transform: scale(1.1);
     }
 
     .heart-hint {
       font-size: 0.98rem;
       font-weight: 600;
       color: var(--pink-main);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease;
     }
 
     .heart-hint.hidden {
       opacity: 0;
-      transform: translateY(-6px);
-      pointer-events: none;
+    }
+
+    /* ===== CENA DA GALINHA NO TELHADO (TREND DO TIKTOK) ===== */
+    .chicken-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
       height: 0;
+      margin: 0 auto;
+      opacity: 0;
       overflow: hidden;
-      margin: 0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffeaf3 0%, #fff6fa 58%, #ffe2ee 100%);
+      border: 2px solid var(--pink-border);
+      transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, margin 0.4s ease;
+    }
+
+    .chicken-stage.active {
+      height: 335px;
+      opacity: 1;
+      margin: 6px auto 16px;
+    }
+
+    .scene-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-size: 1.35rem;
+      opacity: 0.55;
+    }
+
+    .cloud-1 {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      animation: driftCloud 5s ease-in-out infinite alternate;
+    }
+
+    .cloud-2 {
+      position: absolute;
+      top: 22px;
+      right: 18px;
+      animation: driftCloud 6s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(10px); }
+    }
+
+    /* Telhado */
+    .roof-svg {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 245px;
+      height: 80px;
+      z-index: 2;
+      transition: transform 0.55s ease, opacity 0.55s ease;
+    }
+
+    .chicken-stage.photo-shown .roof-svg,
+    .chicken-stage.photo-shown .chicken-actor {
+      opacity: 0.28;
+      transform: translateX(-50%) scale(0.84) translateY(-12px);
+    }
+
+    /* Galinha fofa e dramática */
+    .chicken-actor {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 82px;
+      z-index: 4;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .chicken-inner {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+    }
+
+    .chicken-stage.laying .chicken-inner {
+      animation: chickenStrain 0.72s ease-in-out forwards;
+    }
+
+    .chicken-stage.egg-dropped .chicken-inner {
+      animation: chickenPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes chickenStrain {
+      0%   { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      20%  { transform: translateY(5px) scale(1.08, 0.9) rotate(-4deg); }
+      40%  { transform: translateY(6px) scale(1.12, 0.87) rotate(4deg); }
+      60%  { transform: translateY(7px) scale(1.14, 0.85) rotate(-5deg); }
+      80%  { transform: translateY(7px) scale(1.15, 0.84) rotate(5deg); }
+      100% { transform: translateY(4px) scale(1.08, 0.9) rotate(0deg); }
+    }
+
+    @keyframes chickenPop {
+      0%   { transform: translateY(4px) scale(1.08, 0.9); }
+      45%  { transform: translateY(-16px) scale(0.95, 1.08); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    /* Balãozinho "pó-pó-pó!" */
+    .speech-bubble {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: #ffffff;
+      color: var(--wine);
+      border: 2px solid var(--pink-main);
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(109, 24, 56, 0.12);
+      opacity: 0;
+      transform: scale(0.4) translateY(6px);
+      z-index: 6;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chicken-stage.laying .speech-bubble {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .chicken-stage.egg-cracked .speech-bubble {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    /* Ovo caindo do telhado */
+    .falling-egg {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      width: 44px;
+      height: 54px;
+      margin-left: -22px;
+      opacity: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .chicken-stage.egg-dropped .falling-egg {
+      opacity: 1;
+      animation: eggFall 0.68s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    }
+
+    .chicken-stage.egg-cracked .falling-egg {
+      opacity: 0;
+    }
+
+    @keyframes eggFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(0.75);
+      }
+      22% {
+        transform: translate(22px, 18px) rotate(24deg) scale(0.95);
+      }
+      100% {
+        transform: translate(0, 178px) rotate(12deg) scale(1.08);
+      }
+    }
+
+    /* Cascas do ovo quebrando no chão */
+    .shell-burst {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 70px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .shell-half {
+      position: absolute;
+      bottom: 8px;
+      width: 46px;
+      height: 46px;
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    .shell-left {
+      left: 28px;
+    }
+
+    .shell-right {
+      right: 28px;
+    }
+
+    .chicken-stage.egg-cracked .shell-left {
+      opacity: 1;
+      transform: translate(-52px, 8px) rotate(-42deg);
+    }
+
+    .chicken-stage.egg-cracked .shell-right {
+      opacity: 1;
+      transform: translate(52px, 8px) rotate(42deg);
+    }
+
+    .crack-flash {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.2);
+      font-size: 2.8rem;
+      opacity: 0;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .chicken-stage.egg-cracked .crack-flash {
+      animation: flashPop 0.55s ease-out forwards;
+    }
+
+    @keyframes flashPop {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.2); }
+      35% { opacity: 1; transform: translateX(-50%) scale(1.3); }
+      100% { opacity: 0; transform: translateX(-50%) scale(1.8); }
+    }
+
+    /* Foto do casal saindo do ovo */
+    .photo-reveal {
+      position: absolute;
+      inset: 14px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 7;
+      opacity: 0;
+      transform: scale(0.14) translateY(70px) rotate(-6deg);
+      transition: transform 0.72s cubic-bezier(0.34, 1.48, 0.64, 1), opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .chicken-stage.photo-shown .photo-reveal {
+      opacity: 1;
+      transform: scale(1) translateY(0) rotate(-1.5deg);
+      pointer-events: auto;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 8px 8px 12px;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(109, 24, 56, 0.26), 0 0 0 3px rgba(255, 107, 157, 0.35);
+      width: 224px;
+      position: relative;
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      position: relative;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 38%;
+      display: block;
+    }
+
+    .polaroid-caption {
+      margin-top: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--wine);
+    }
+
+    .photo-sparkle {
+      position: absolute;
+      font-size: 1.45rem;
+      pointer-events: none;
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+
+    .sp-1 { top: -12px; left: -12px; animation-delay: 0s; }
+    .sp-2 { top: -14px; right: -10px; animation-delay: 0.4s; }
+    .sp-3 { bottom: 24px; left: -16px; animation-delay: 0.8s; }
+    .sp-4 { bottom: 20px; right: -14px; animation-delay: 1.1s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.9) rotate(-8deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(10deg); opacity: 1; }
     }
 
     .intro-reveal {
@@ -275,29 +566,46 @@
       opacity: 0;
       overflow: hidden;
       transform: translateY(12px);
-      transition: max-height 0.7s ease, opacity 0.55s ease 0.15s, transform 0.55s ease 0.15s;
+      transition: max-height 0.7s ease, opacity 0.55s ease 0.1s, transform 0.55s ease 0.1s;
     }
 
     .intro-reveal.visible {
-      max-height: 420px;
+      max-height: 460px;
       opacity: 1;
       transform: translateY(0);
-      margin-top: 8px;
     }
 
     .reveal-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.45rem, 5vw, 1.85rem);
+      font-size: clamp(1.42rem, 5vw, 1.82rem);
       color: var(--wine);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .reveal-text {
-      font-size: 1.03rem;
-      line-height: 1.58;
+      font-size: 1.01rem;
+      line-height: 1.56;
       color: var(--text-main);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       padding: 0 4px;
+    }
+
+    .btn-replay {
+      margin-top: 10px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-replay:hover {
+      color: var(--wine);
+      background: var(--pink-soft);
     }
 
     /* ===== BOTÕES ===== */
@@ -576,7 +884,7 @@
       line-height: 1.4;
     }
 
-    /* Confete de corações no resultado */
+    /* Confete de corações */
     .confetti-piece {
       position: fixed;
       top: -24px;
@@ -600,13 +908,17 @@
 
     @media (max-width: 420px) {
       .card {
-        padding: 26px 18px 24px;
+        padding: 24px 16px 22px;
         border-radius: 24px;
       }
 
       .option-btn {
         padding: 13px 13px;
         font-size: 0.94rem;
+      }
+
+      .polaroid {
+        width: 206px;
       }
     }
   </style>
@@ -621,7 +933,7 @@
         <h1 class="domain-title">comoeuamovanessa.com.br</h1>
         <span class="domain-badge">edição especial do Luan pra Vanessa 💌</span>
 
-        <div>
+        <div class="heart-wrapper" id="heartWrapper">
           <button
             type="button"
             class="heart-button"
@@ -672,6 +984,95 @@
           </button>
         </div>
 
+        <!-- CENA BREGA DA GALINHA NO TELHADO -->
+        <div class="chicken-stage" id="chickenStage" aria-live="polite">
+          <div class="scene-clouds" aria-hidden="true">
+            <span class="cloud-1">☁️</span>
+            <span class="cloud-2">☁️</span>
+          </div>
+
+          <div class="speech-bubble" aria-hidden="true">pó-pó-pó! 🥚</div>
+
+          <!-- Galinha fofa em cima do telhado -->
+          <div class="chicken-actor" aria-hidden="true">
+            <div class="chicken-inner">
+              <svg viewBox="0 0 120 100" width="100%" height="100%">
+                <!-- Pés -->
+                <path d="M52 84 L50 94 M50 94 L44 96 M50 94 L55 97" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <path d="M68 84 L70 94 M70 94 L65 97 M70 94 L76 96" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <!-- Rabinho -->
+                <path d="M26 56 C14 48, 12 36, 22 36 C18 28, 28 26, 35 38 Z" fill="#fffaf0" stroke="#e2cfc3" stroke-width="2"/>
+                <!-- Corpo gorducho -->
+                <ellipse cx="58" cy="60" rx="31" ry="25" fill="#fffdf8" stroke="#e2cfc3" stroke-width="2.2"/>
+                <!-- Asinha -->
+                <path d="M44 56 C38 66, 48 76, 62 70 C66 64, 58 54, 44 56 Z" fill="#f7ece2" stroke="#dfc7b7" stroke-width="2"/>
+                <!-- Cabeça -->
+                <circle cx="80" cy="40" r="16" fill="#fffdf8" stroke="#e2cfc3" stroke-width="2.2"/>
+                <!-- Crista vermelha -->
+                <path d="M71 26 C69 15, 78 14, 79 23 C81 13, 91 15, 88 26 C94 21, 97 29, 89 32 Z" fill="#e11d48"/>
+                <!-- Bico -->
+                <polygon points="94,38 106,42 94,46" fill="#f59e0b" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round"/>
+                <!-- Papo -->
+                <ellipse cx="93" cy="49" rx="3.8" ry="5.5" fill="#e11d48"/>
+                <!-- Olho e bochecha -->
+                <circle cx="85" cy="38" r="2.7" fill="#2b1420"/>
+                <circle cx="86" cy="37" r="0.9" fill="#ffffff"/>
+                <ellipse cx="80" cy="44" rx="4" ry="2.4" fill="#ff9eb8" opacity="0.7"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Telhado -->
+          <svg class="roof-svg" viewBox="0 0 260 84" aria-hidden="true">
+            <!-- Chaminé fofa -->
+            <rect x="42" y="16" width="22" height="28" rx="3" fill="#8f233b" />
+            <rect x="38" y="12" width="30" height="7" rx="3" fill="#6d1838" />
+            <!-- Base do telhado -->
+            <polygon points="130,8 250,66 10,66" fill="#c93b5b" stroke="#6d1838" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Telhas / linhas decorativas -->
+            <path d="M55 44 L205 44 M82 31 L178 31 M30 57 L230 57" stroke="#9b2240" stroke-width="2.2" opacity="0.55"/>
+            <path d="M130 8 L90 66 M130 8 L170 66 M130 8 L130 66" stroke="#9b2240" stroke-width="1.8" opacity="0.35"/>
+            <!-- Beiral -->
+            <rect x="6" y="64" width="248" height="10" rx="5" fill="#6d1838"/>
+          </svg>
+
+          <!-- Ovo caindo -->
+          <svg class="falling-egg" viewBox="0 0 50 62" aria-hidden="true">
+            <path d="M25 4 C13 4, 5 22, 5 37 C5 51, 14 58, 25 58 C36 58, 45 51, 45 37 C45 22, 37 4, 25 4 Z"
+                  fill="#fff8ee" stroke="#e5c8a8" stroke-width="2.5"/>
+            <!-- Coraçãozinho pintado no ovo -->
+            <path d="M25 41 C24 40, 16 34, 16 29 C16 26, 18.5 24, 21 24 C22.8 24, 24.2 25.1, 25 26.5 C25.8 25.1, 27.2 24, 29 24 C31.5 24, 34 26, 34 29 C34 34, 26 40, 25 41 Z"
+                  fill="#ff6b9d"/>
+          </svg>
+
+          <!-- Explosão + Cascas quebrando -->
+          <div class="crack-flash" aria-hidden="true">💥</div>
+          <div class="shell-burst" aria-hidden="true">
+            <svg class="shell-half shell-left" viewBox="0 0 50 50">
+              <path d="M44 10 L32 18 L39 27 L29 36 L40 44 C20 46, 8 36, 8 22 C8 12, 22 6, 44 10 Z"
+                    fill="#fff8ee" stroke="#e5c8a8" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <svg class="shell-half shell-right" viewBox="0 0 50 50">
+              <path d="M6 10 L18 18 L11 27 L21 36 L10 44 C30 46, 42 36, 42 22 C42 12, 28 6, 6 10 Z"
+                    fill="#fff8ee" stroke="#e5c8a8" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Foto do casal saindo de dentro do ovo -->
+          <div class="photo-reveal">
+            <div class="polaroid">
+              <span class="photo-sparkle sp-1" aria-hidden="true">💖</span>
+              <span class="photo-sparkle sp-2" aria-hidden="true">✨</span>
+              <span class="photo-sparkle sp-3" aria-hidden="true">💕</span>
+              <span class="photo-sparkle sp-4" aria-hidden="true">💘</span>
+              <div class="polaroid-img-wrap">
+                <img src="foto.jpg" alt="Foto do Luan e da Vanessa" />
+              </div>
+              <p class="polaroid-caption">direto do telhado pro seu coração 🐔💖</p>
+            </div>
+          </div>
+        </div>
+
         <div class="intro-reveal" id="introReveal" aria-live="polite">
           <h2 class="reveal-title">Como eu amo a Vanessa 💕</h2>
           <p class="reveal-text">
@@ -679,6 +1080,9 @@
           </p>
           <button type="button" class="btn-primary" id="startQuizBtn">
             Começar o quiz 😍
+          </button>
+          <button type="button" class="btn-replay" id="replayChickenBtn">
+            Rever a galinha botando o ovo 🐔🥚
           </button>
         </div>
       </div>
@@ -863,11 +1267,14 @@
     const screenQuiz = document.getElementById("screenQuiz");
     const screenResult = document.getElementById("screenResult");
 
+    const heartWrapper = document.getElementById("heartWrapper");
     const heartButton = document.getElementById("heartButton");
     const heartStage = document.getElementById("heartStage");
     const heartHint = document.getElementById("heartHint");
+    const chickenStage = document.getElementById("chickenStage");
     const introReveal = document.getElementById("introReveal");
     const startQuizBtn = document.getElementById("startQuizBtn");
+    const replayChickenBtn = document.getElementById("replayChickenBtn");
 
     const progressLabel = document.getElementById("progressLabel");
     const progressPercent = document.getElementById("progressPercent");
@@ -882,6 +1289,7 @@
     const restartBtn = document.getElementById("restartBtn");
 
     let heartOpened = false;
+    let animationTimers = [];
     let currentIndex = 0;
     let answers = [];
 
@@ -906,18 +1314,61 @@
       }
     }
 
-    function launchConfetti() {
+    function launchConfetti(count = 20) {
       const icons = ["💖", "💕", "✨", "❤️", "💘"];
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; i < count; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
         piece.textContent = icons[i % icons.length];
         piece.style.left = `${Math.random() * 94 + 3}%`;
         piece.style.fontSize = `${16 + Math.random() * 12}px`;
-        piece.style.animationDuration = `${2.4 + Math.random() * 1.8}s`;
-        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        piece.style.animationDuration = `${2.2 + Math.random() * 1.6}s`;
+        piece.style.animationDelay = `${Math.random() * 0.5}s`;
         document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 4800);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    function clearAnimTimers() {
+      animationTimers.forEach((id) => clearTimeout(id));
+      animationTimers = [];
+    }
+
+    function playChickenSequence(isReplay = false) {
+      clearAnimTimers();
+      chickenStage.classList.remove("laying", "egg-dropped", "egg-cracked", "photo-shown");
+      chickenStage.classList.add("active");
+      // Força reflow para reiniciar animações CSS no replay
+      void chickenStage.offsetWidth;
+
+      const offset = isReplay ? 120 : 220;
+
+      // 1) Galinha faz força e fala "pó-pó-pó!"
+      animationTimers.push(setTimeout(() => {
+        chickenStage.classList.add("laying");
+      }, offset));
+
+      // 2) Galinha pula e o ovo cai do telhado
+      animationTimers.push(setTimeout(() => {
+        chickenStage.classList.add("egg-dropped");
+      }, offset + 760));
+
+      // 3) Ovo bate no chão, explode e quebra em duas cascas
+      animationTimers.push(setTimeout(() => {
+        chickenStage.classList.add("egg-cracked");
+      }, offset + 1440));
+
+      // 4) Foto do casal salta de dentro do ovo com corações
+      animationTimers.push(setTimeout(() => {
+        chickenStage.classList.add("photo-shown");
+        launchConfetti(16);
+      }, offset + 1620));
+
+      // 5) Aparece o texto fofo e o botão do quiz
+      if (!isReplay) {
+        animationTimers.push(setTimeout(() => {
+          introReveal.classList.add("visible");
+        }, offset + 2180));
       }
     }
 
@@ -926,9 +1377,15 @@
       heartOpened = true;
       heartStage.classList.add("opened");
       heartHint.classList.add("hidden");
+
       setTimeout(() => {
-        introReveal.classList.add("visible");
-      }, 420);
+        heartWrapper.classList.add("collapsed");
+        playChickenSequence(false);
+      }, 560);
+    });
+
+    replayChickenBtn.addEventListener("click", () => {
+      playChickenSequence(true);
     });
 
     startQuizBtn.addEventListener("click", () => {
@@ -1029,7 +1486,7 @@
       });
 
       showScreen(screenResult);
-      launchConfetti();
+      launchConfetti(24);
     }
 
     restartBtn.addEventListener("click", () => {
